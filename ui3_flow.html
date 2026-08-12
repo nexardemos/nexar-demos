@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline — Flow</title><meta name="theme-color" content="#0C2033"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C2033;--navy2:#123049;--copper:#C77E4B;--copper2:#E19A5E;--muted:#8CA0B0;--jobber:#14B8A6;--qb:#2CA01C;--cal:#4285F4;--amber:#D8974A;--good:#3FD08A;--fh:'Barlow Semi Condensed',sans-serif;--fb:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);min-height:100vh;color:#EAF1F6;background:radial-gradient(1000px 600px at 50% -10%,#17405f,transparent 60%),linear-gradient(180deg,#0C2033,#071620);padding:26px 20px 100px}
+.top{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:8px}
+.top .m{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.4px rgba(199,126,75,.5)}
+.top .m svg{width:17px;height:17px;color:var(--copper2)}
+.top .n{font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.15rem}
+.sub{text-align:center;color:var(--muted);font-size:.92rem;margin-bottom:26px}
+.board{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:6px}
+.said{background:linear-gradient(158deg,#15374f,#0f2a3e);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px;box-shadow:0 16px 30px -18px rgba(0,0,0,.5);min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.said .lbl{display:flex;align-items:center;gap:8px;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper2);margin-bottom:10px}
+.said .lbl svg{width:14px;height:14px}
+.said .q{font-size:1.12rem;line-height:1.5;font-weight:500}
+.said .q .hl{color:var(--copper2);font-weight:600}
+.rails{position:relative;height:236px}
+.rail{position:absolute;left:0;right:0;height:2px;background:rgba(255,255,255,.12)}
+.rail .pulse{position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--copper2);left:-10px;opacity:0;box-shadow:0 0 10px var(--copper2)}
+.nodes{display:flex;flex-direction:column;gap:12px}
+.node{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 15px;transition:.3s;opacity:.4}
+.node.lit{opacity:1;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.09)}
+.node .ic{width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+.node .ic svg{width:20px;height:20px;color:#fff}
+.node .t{flex:1;min-width:0}.node .t .s{font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.node .t .m{font-size:.95rem;font-weight:600;margin-top:1px}.node .t .x{font-size:.78rem;color:var(--muted);margin-top:2px}
+.node .c{width:20px;height:20px;color:var(--good);flex:none;opacity:0;transition:.3s}.node.lit .c{opacity:1}.node .c svg{width:20px;height:20px}
+.controls{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:28px}
+.play{background:var(--copper);color:#fff;border:none;border-radius:12px;padding:13px 26px;font-family:var(--fb);font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 14px 26px -12px rgba(199,126,75,.8);transition:.15s}
+.play:hover{background:var(--copper2)}.play:disabled{opacity:.5}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);transition:.3s}.dots i.on{background:var(--copper2)}
+.tag{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5f7688;font-size:.85rem}
+.tag b{color:var(--copper2)}
+@media(max-width:720px){.board{grid-template-columns:1fr}.rails{display:none}.said{margin-bottom:14px}}
+</style></head><body>
+<div class="top"><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5.5 5 9a5 5 0 01-10 0c0-3.5 5-9 5-9z"/></svg></div><div class="n">Ridgeline Plumbing</div></div>
+<div class="sub">One spoken update &rarr; every system, at once</div>
+<div class="board">
+  <div class="said"><div class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0" stroke-linecap="round"/></svg> Spoken from the truck</div><div class="q" id="said">&ldquo;&rdquo;</div></div>
+  <div class="rails"><div class="rail" style="top:22%"><div class="pulse" id="pl0"></div></div><div class="rail" style="top:50%"><div class="pulse" id="pl1"></div></div><div class="rail" style="top:78%"><div class="pulse" id="pl2"></div></div></div>
+  <div class="nodes">
+    <div class="node" id="nd0"><div class="ic" id="ic0"></div><div class="t"><div class="s" id="s0"></div><div class="m" id="m0"></div><div class="x" id="x0"></div></div><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+    <div class="node" id="nd1"><div class="ic" id="ic1"></div><div class="t"><div class="s" id="s1"></div><div class="m" id="m1"></div><div class="x" id="x1"></div></div><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+    <div class="node" id="nd2"><div class="ic" id="ic2"></div><div class="t"><div class="s" id="s2"></div><div class="m" id="m2"></div><div class="x" id="x2"></div></div><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div></div>
+  </div>
+</div>
+<div class="controls"><button class="play" id="play">▶ Watch it sync</button><div class="dots"><i class="on" id="d0"></i><i id="d1"></i><i id="d2"></i></div></div>
+<div class="tag">Built by <b>Nexar</b></div>
+<script>
+const J='<path d="M4 7h16M4 12h16M4 17h10"/>',Q='<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/>',C='<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',WR='<path d="M14 7a4 4 0 00-5.5 5.2L3 17.7 6.3 21l5.5-5.5A4 4 0 0017 10l-2.4 2.4-2-2z"/>';
+const CO={j:'var(--jobber)',q:'var(--qb)',c:'var(--cal)',w:'var(--amber)'};
+const scenes=[
+ {q:'&ldquo;Wrapped the water heater on Del Rio Pike. Invoice the Bennetts <span class="hl">$1,850</span>. Set a <span class="hl">6-month flush</span>.&rdquo;',
+  n:[[CO.j,J,'Jobber','Job marked complete','Water heater · 4.0 hrs'],[CO.q,Q,'QuickBooks','Invoice #1042 · $1,850','The Bennetts · live'],[CO.c,C,'Google Calendar','Follow-up booked','6-month flush · Apr 14']]},
+ {q:'&ldquo;New lead wants a quote, main shutoff valve and <span class="hl">two hose bibs</span>. Draft it.&rdquo;',
+  n:[[CO.j,J,'Jobber','Quote request logged','Shutoff + 2 hose bibs'],[CO.q,Q,'QuickBooks','Estimate #3007 · $680','Ready to send'],[CO.c,C,'Google Calendar','Site visit suggested','Thu 9:00 AM']]},
+ {q:'&ldquo;<span class="hl">Who\u2019s due</span> for service this month?&rdquo;',
+  n:[[CO.w,WR,'Service log','Water heater flush','R. Caldwell · this week'],[CO.w,WR,'Service log','Backflow test','Harpeth Grill · overdue'],[CO.c,C,'Google Calendar','Reminders ready','Tap to text all three']]}
+];
+const play=document.getElementById('play');let idx=0,busy=false;
+function paint(sc){document.getElementById('said').innerHTML=sc.q;
+ for(let k=0;k<3;k++){const n=sc.n[k];document.getElementById('ic'+k).style.background=n[0];document.getElementById('ic'+k).innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${n[1]}</svg>`;
+  document.getElementById('s'+k).textContent=n[2];document.getElementById('m'+k).textContent=n[3];document.getElementById('x'+k).textContent=n[4];
+  document.getElementById('nd'+k).classList.remove('lit');}
+ for(let k=0;k<3;k++)document.getElementById('d'+k).classList.toggle('on',k===idx);
+}
+function go(){if(busy)return;busy=true;play.disabled=true;paint(scenes[idx]);
+ for(let k=0;k<3;k++){ setTimeout(()=>{
+   const p=document.getElementById('pl'+k);p.style.transition='none';p.style.left='-10px';p.style.opacity='1';
+   requestAnimationFrame(()=>{p.style.transition='left .55s ease, opacity .55s ease';p.style.left='100%';});
+   setTimeout(()=>{document.getElementById('nd'+k).classList.add('lit');p.style.opacity='0';
+     if(k===2){setTimeout(()=>{idx=(idx+1)%scenes.length;play.textContent='▶ Next: '+['Finished job','New quote','Who\u2019s due'][idx];play.disabled=false;busy=false;},600);}
+   },560);
+ }, k*640); }
+}
+play.addEventListener('click',go);
+paint(scenes[0]);setTimeout(go,500);
+</script></body></html>

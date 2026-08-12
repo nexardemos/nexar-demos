@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ridgeline — Voice First</title><meta name="theme-color" content="#0C2033"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C2033;--navy2:#123049;--copper:#C77E4B;--copper2:#E19A5E;--muted:#8CA0B0;--jobber:#14B8A6;--qb:#2CA01C;--cal:#4285F4;--good:#3FD08A;--fh:'Barlow Semi Condensed',sans-serif;--fb:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);min-height:100vh;color:#EAF1F6;background:radial-gradient(1000px 600px at 50% -10%,#17405f,transparent 60%),linear-gradient(180deg,#0C2033,#071620);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.brand{position:fixed;top:26px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px}
+.brand .m{width:30px;height:30px;border-radius:8px;background:linear-gradient(150deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.4px rgba(199,126,75,.5)}
+.brand .m svg{width:16px;height:16px;color:var(--copper2)}
+.brand .n{font-family:var(--fh);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:1.05rem}
+.stage{max-width:440px;width:100%;display:flex;flex-direction:column;align-items:center}
+.prompt{font-size:1.05rem;color:var(--muted);margin-bottom:38px;min-height:1.5em;transition:.3s}
+.mic{width:132px;height:132px;border-radius:50%;background:linear-gradient(150deg,var(--copper2),var(--copper));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 24px 50px -18px rgba(199,126,75,.8);transition:transform .2s}
+.mic:active{transform:scale(.96)}
+.mic svg{width:48px;height:48px;color:#fff}
+.mic .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--copper2);opacity:0}
+.mic.listening .ring{animation:ring 1.5s ease-out infinite}
+.mic.listening .ring.r2{animation-delay:.5s}.mic.listening .ring.r3{animation-delay:1s}
+@keyframes ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+.said{margin-top:34px;font-size:1.25rem;line-height:1.5;font-weight:500;max-width:420px;min-height:0;opacity:0;transition:opacity .4s}
+.said.show{opacity:1}
+.said .hl{color:var(--copper2);font-weight:600}
+.results{margin-top:30px;width:100%;display:flex;flex-direction:column;gap:11px}
+.res{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:13px 15px;text-align:left;opacity:0;transform:translateY(10px)}
+.res.in{animation:up .4s ease forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.res .d{width:36px;height:36px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+.res .d svg{width:19px;height:19px;color:#fff}
+.res .t{flex:1}.res .t .s{font-size:.62rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.res .t .m{font-size:.96rem;font-weight:600;margin-top:1px}.res .t .x{font-size:.8rem;color:var(--muted);margin-top:2px}
+.res .c{color:var(--good);width:20px;height:20px;flex:none}.res .c svg{width:20px;height:20px}
+.done{margin-top:22px;font-family:var(--fh);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--good);font-size:.95rem;opacity:0}
+.done.in{animation:up .4s ease forwards}
+.replay{margin-top:26px;background:none;border:1px solid rgba(255,255,255,.2);color:var(--muted);border-radius:999px;padding:9px 18px;font-family:var(--fb);font-size:.85rem;cursor:pointer;opacity:0}
+.replay.in{animation:up .4s ease forwards}
+.tag{position:fixed;bottom:22px;left:0;right:0;font-family:var(--fh);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5f7688;font-size:.85rem}
+.tag b{color:var(--copper2)}
+</style></head><body>
+<div class="brand"><div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5.5 5 9a5 5 0 01-10 0c0-3.5 5-9 5-9z"/></svg></div><div class="n">Ridgeline Plumbing</div></div>
+<div class="stage">
+  <div class="prompt" id="prompt">Tap and tell your brain about the job.</div>
+  <button class="mic" id="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></button>
+  <div class="said" id="said"></div>
+  <div class="results" id="results"></div>
+  <div class="done" id="done">Synced to all three, hands-free</div>
+  <button class="replay" id="replay">Try it again</button>
+</div>
+<div class="tag">Built by <b>Nexar</b></div>
+<script>
+const said='Just wrapped the water heater replacement on Del Rio Pike. Invoice the Bennetts <span class="hl">$1,850</span>. Ran four hours, set a <span class="hl">6-month flush reminder</span>.';
+const res=[
+{d:'var(--jobber)',ic:'<path d="M4 7h16M4 12h16M4 17h10"/>',s:'Jobber',m:'Job marked complete',x:'Water heater replacement · 4.0 hrs'},
+{d:'var(--qb)',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/>',s:'QuickBooks',m:'Invoice #1042 · $1,850.00',x:'The Bennetts · live in QuickBooks'},
+{d:'var(--cal)',ic:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',s:'Google Calendar',m:'Follow-up booked',x:'6-month flush · Apr 14'}];
+const mic=document.getElementById('mic'),prompt=document.getElementById('prompt'),saidEl=document.getElementById('said'),results=document.getElementById('results'),done=document.getElementById('done'),replay=document.getElementById('replay');
+let busy=false;
+function run(){ if(busy)return; busy=true;
+  saidEl.classList.remove('show');saidEl.innerHTML='';results.innerHTML='';done.classList.remove('in');replay.classList.remove('in');
+  mic.classList.add('listening');prompt.textContent='Listening…';
+  setTimeout(()=>{ mic.classList.remove('listening');prompt.textContent='Got it. Sending everywhere…';
+    saidEl.innerHTML=said;saidEl.classList.add('show');
+    res.forEach((r,i)=>{ setTimeout(()=>{
+      const el=document.createElement('div');el.className='res in';el.style.animationDelay='0s';
+      el.innerHTML=`<div class="d" style="background:${r.d}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${r.ic}</svg></div><div class="t"><div class="s">${r.s}</div><div class="m">${r.m}</div><div class="x">${r.x}</div></div><div class="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>`;
+      results.appendChild(el);
+    }, 600+i*550); });
+    setTimeout(()=>{ prompt.textContent='Done.';done.classList.add('in');replay.classList.add('in');busy=false; }, 600+res.length*550+300);
+  },1600);
+}
+mic.addEventListener('click',run);replay.addEventListener('click',run);
+</script></body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline — Ops Dashboard</title><meta name="theme-color" content="#0C2033"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C2033;--navy2:#123049;--ink:#12283A;--muted:#5E7488;--faint:#8CA0B0;--copper:#C77E4B;--copper2:#E19A5E;--bg:#F1F5F8;--card:#fff;--line:#DCE4EA;--jobber:#14B8A6;--qb:#2CA01C;--cal:#4285F4;--good:#1E9E5A;--amber:#D8974A;--fh:'Barlow Semi Condensed',sans-serif;--fb:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);min-height:100vh;padding:22px}
+.wrap{max-width:1080px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.m{width:44px;height:44px;border-radius:12px;background:linear-gradient(150deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(199,126,75,.5)}
+.m svg{width:23px;height:23px;color:var(--copper2)}
+.top .n{font-family:var(--fh);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:1.5rem;line-height:1}
+.top .loc{font-size:.78rem;color:var(--muted);margin-top:2px}
+.top .live{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--good);background:#fff;border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+.top .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
+.stat .k{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.stat .v{font-family:var(--fh);font-weight:800;font-size:2rem;margin-top:4px;transition:.3s}
+.stat .v small{font-size:1rem;color:var(--muted);font-weight:600}
+.cmd{background:var(--navy);border-radius:16px;padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:18px;box-shadow:0 16px 30px -18px rgba(12,32,51,.6)}
+.cmd .mic{width:42px;height:42px;border-radius:50%;background:linear-gradient(150deg,var(--copper2),var(--copper));display:flex;align-items:center;justify-content:center;flex:none}
+.cmd .mic svg{width:20px;height:20px;color:#fff}
+.cmd .said{flex:1;color:#DCE8F0;font-size:1rem;min-width:0}.cmd .said .ph{color:#6b8397}
+.cmd .run{background:var(--copper);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-family:var(--fb);font-weight:700;font-size:.9rem;cursor:pointer;white-space:nowrap;transition:.15s}
+.cmd .run:hover{background:var(--copper2)}.cmd .run:disabled{opacity:.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:186px;display:flex;flex-direction:column}
+.panel .h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.panel .h .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.panel .h .ic svg{width:16px;height:16px;color:#fff}
+.panel .h .nm{font-weight:700;font-size:.98rem}
+.panel .h .st{margin-left:auto;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint)}
+.panel .b{padding:15px 16px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.idle{color:var(--faint);font-size:.88rem;text-align:center}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--copper);border-radius:50%;animation:sp .7s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rec{opacity:0;animation:fin .4s ease forwards}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rec .main{font-weight:700;font-size:.98rem;display:flex;align-items:flex-start;gap:7px;line-height:1.3}
+.rec .main svg{width:17px;height:17px;color:var(--good);flex:none;margin-top:2px}
+.rec .meta{font-size:.84rem;color:var(--muted);margin-top:6px;line-height:1.45}
+.rec ul{list-style:none;margin-top:4px}.rec li{font-size:.85rem;color:var(--ink);padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.rec li:last-child{border:none}.rec li b{font-weight:600}.rec li span{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.rec li span.od{color:var(--amber);font-weight:600}
+.tag{text-align:center;margin-top:20px;font-family:var(--fh);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8397a6;font-size:.85rem}
+.tag b{color:var(--copper)}
+@media(max-width:720px){.grid,.stats{grid-template-columns:1fr}.cmd{flex-wrap:wrap}.cmd .said{order:3;width:100%}.cmd .run{flex:1}}
+</style></head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5.5 5 9a5 5 0 01-10 0c0-3.5 5-9 5-9z"/></svg></div>
+    <div><div class="n">Ridgeline Plumbing</div><div class="loc">Franklin, TN · Field Operations</div></div>
+    <div class="live">All systems synced</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k" id="k1">Jobs closed today</div><div class="v" id="s1">6</div></div>
+    <div class="stat"><div class="k" id="k2">Invoiced today</div><div class="v" id="s2"><small>$</small>7,420</div></div>
+    <div class="stat"><div class="k" id="k3">Follow-ups set</div><div class="v" id="s3">4</div></div>
+  </div>
+  <div class="cmd">
+    <div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div>
+    <div class="said" id="said"><span class="ph">Press run to speak an update…</span></div>
+    <button class="run" id="run">▶ Run: Finished job</button>
+  </div>
+  <div class="grid">
+    <div class="panel"><div class="h"><div class="ic" style="background:var(--jobber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div class="nm" id="nm0">Jobber</div><div class="st" id="st0">Idle</div></div><div class="b" id="p0"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel"><div class="h"><div class="ic" id="ic1" style="background:var(--qb)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/></svg></div><div class="nm" id="nm1">QuickBooks</div><div class="st" id="st1">Idle</div></div><div class="b" id="p1"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel"><div class="h"><div class="ic" id="ic2" style="background:var(--cal)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><div class="nm" id="nm2">Google Calendar</div><div class="st" id="st2">Idle</div></div><div class="b" id="p2"><div class="idle">Awaiting update</div></div></div>
+  </div>
+  <div class="tag">Built by <b>Nexar</b></div>
+</div>
+<script>
+const CAL='<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>';
+const WRENCH='<path d="M14 7a4 4 0 00-5.5 5.2L3 17.7 6.3 21l5.5-5.5A4 4 0 0017 10l-2.4 2.4-2-2z"/>';
+const scenes=[
+ {label:'Finished job',
+  said:'Just wrapped the water heater replacement on Del Rio Pike. Invoice the Bennetts $1,850. Ran four hours, set a 6-month flush reminder.',
+  panels:[
+   {main:'Job marked complete',meta:'Water heater replacement<br>Del Rio Pike · 4.0 hrs logged'},
+   {main:'Invoice #1042 created',meta:'The Bennetts · $1,850.00<br>Live in QuickBooks'},
+   {main:'Follow-up booked',meta:'6-month tank flush<br>Reminder set · Apr 14'}]},
+ {label:'New quote',
+  said:'New lead wants a quote to replace the main shutoff valve and two outdoor hose bibs. Draft it.',
+  panels:[
+   {main:'Quote request logged',meta:'Main shutoff + 2 hose bibs<br>New lead'},
+   {main:'Estimate #3007 drafted',meta:'$680.00<br>Ready to send'},
+   {main:'Site visit suggested',meta:'Thu 9:00 AM<br>Tap to confirm and hold it'}]},
+ {label:'Who\u2019s due',
+  said:'Who\u2019s due for service this month?',
+  nm:['Service log','Service log','Google Calendar'],
+  panels:[
+   {list:[['Water heater flush','R. Caldwell','this wk'],['Backflow test','Harpeth Grill','+8d od'],['Softener svc','the Okafors','2 wks']]},
+   {list:[['Est. recurring value','','$1,140'],['Customers due','','3'],['Overdue','','1']]},
+   {main:'Reminders ready',meta:'Tap to text all three<br>and book their visits'}]}
+];
+const run=document.getElementById('run'),said=document.getElementById('said');
+let idx=0;
+function type(t,cb){let i=0;said.textContent='';const iv=setInterval(()=>{said.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);cb&&cb()}},16)}
+function panelHTML(p){
+ if(p.list){return '<div class="rec"><ul>'+p.list.map(r=>`<li><b>${r[0]}${r[1]?' · '+r[1]:''}</b><span class="${r[2].includes('od')?'od':''}">${r[2].replace(' od','')}</span></li>`).join('')+'</ul></div>';}
+ return `<div class="rec"><div class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>${p.main}</div><div class="meta">${p.meta}</div></div>`;
+}
+function go(){
+ const sc=scenes[idx];run.disabled=true;
+ for(let k=0;k<3;k++){document.getElementById('st'+k).textContent='Idle';document.getElementById('st'+k).style.color='';document.getElementById('p'+k).innerHTML='<div class="idle">Awaiting update</div>';
+   document.getElementById('nm'+k).textContent=(sc.nm?sc.nm[k]:['Jobber','QuickBooks','Google Calendar'][k]);}
+ type(sc.said,()=>{ sc.panels.forEach((p,k)=>{ setTimeout(()=>{
+   document.getElementById('st'+k).textContent='Writing…';document.getElementById('p'+k).innerHTML='<div class="spin"></div>';
+   setTimeout(()=>{document.getElementById('st'+k).textContent='Done';document.getElementById('st'+k).style.color='var(--good)';
+     document.getElementById('p'+k).innerHTML=panelHTML(p);
+     if(k===2){ idx=(idx+1)%scenes.length; run.textContent='▶ Run: '+scenes[idx].label; run.disabled=false; }
+   },700);
+ }, 350+k*600); }); });
+}
+run.addEventListener('click',go);
+</script></body></html>

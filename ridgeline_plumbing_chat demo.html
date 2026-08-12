@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ridgeline Plumbing — Field Brain</title>
+<meta name="theme-color" content="#0C2033">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0C2033; --navy2:#123049; --navyglow:#17405f;
+    --ink:#12283A; --muted:#5E7488; --faint:#8CA0B0;
+    --copper:#C77E4B; --copper2:#E19A5E;
+    --screen:#EEF2F5; --card:#FFFFFF; --line:#DCE4EA;
+    --jobber:#14B8A6; --qb:#2CA01C; --cal:#4285F4; --good:#1E9E5A; --amber:#D8974A;
+    --f-h:'Barlow Semi Condensed',system-ui,sans-serif;
+    --f-b:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:var(--f-b);min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 80% -8%, var(--navyglow), transparent 60%),
+      linear-gradient(180deg,#0C2033,#081824);
+    background-attachment:fixed;
+    display:flex;flex-direction:column;align-items:center;
+    padding:max(26px,env(safe-area-inset-top)) 14px 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* phone */
+  .phone{
+    width:398px;max-width:100%;background:#0a1a28;border-radius:44px;
+    padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.05);
+    position:relative;
+  }
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#0a1a28;border-radius:0 0 18px 18px;z-index:5}
+  .screen{background:var(--screen);border-radius:34px;overflow:hidden;height:712px;display:flex;flex-direction:column}
+
+  .app-top{background:var(--card);padding:16px 18px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  .mark{width:42px;height:42px;border-radius:11px;background:linear-gradient(150deg,var(--navy2),var(--navy));display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1.5px rgba(199,126,75,.5)}
+  .mark svg{width:22px;height:22px;color:var(--copper2)}
+  .biz{flex:1;min-width:0}
+  .biz .name{font-family:var(--f-h);font-weight:800;font-size:1.12rem;letter-spacing:.02em;color:var(--ink);line-height:1;text-transform:uppercase}
+  .biz .loc{font-size:.72rem;color:var(--muted);margin-top:3px;font-weight:500}
+  .sync{text-align:right}
+  .sync .dots{display:flex;gap:4px;justify-content:flex-end;margin-bottom:4px}
+  .sync .dots i{width:16px;height:16px;border-radius:5px;display:inline-block}
+  .sync .lbl{font-size:.6rem;font-weight:700;letter-spacing:.08em;color:var(--good);text-transform:uppercase;display:flex;align-items:center;gap:4px;justify-content:flex-end}
+  .sync .lbl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--good)}
+
+  .convo{flex:1;overflow-y:auto;padding:16px 15px 12px;display:flex;flex-direction:column}
+  .stamp{text-align:center;font-size:.7rem;color:var(--faint);font-weight:600;margin:2px 0 12px}
+  .bubble{background:linear-gradient(158deg,#15374f,#0f2a3e);color:#EAF1F6;border-radius:18px 18px 18px 6px;padding:14px 16px;max-width:86%;align-self:flex-start;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+  .bubble .mic{display:flex;align-items:center;gap:7px;font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper2);margin-bottom:7px}
+  .bubble .mic svg{width:13px;height:13px}
+  .bubble .txt{font-size:1.02rem;line-height:1.42}
+  .intro{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:.95rem;color:var(--ink);margin-top:12px;max-width:90%}
+  .intro b{color:var(--copper)}
+
+  .card{align-self:stretch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:10px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 16px -12px rgba(20,50,75,.3);opacity:0;transform:translateY(8px);animation:pop .34s ease forwards}
+  @keyframes pop{to{opacity:1;transform:none}}
+  .card .ic{width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center}
+  .card .ic svg{width:20px;height:20px;color:#fff}
+  .card .body{flex:1;min-width:0}
+  .card .src{font-size:.64rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--faint)}
+  .card .main{font-size:.98rem;font-weight:700;color:var(--ink);margin-top:2px;line-height:1.25}
+  .card .meta{font-size:.82rem;color:var(--muted);margin-top:3px;line-height:1.35}
+  .card .chk{width:20px;height:20px;flex:none;color:var(--good)}
+  .card .chk svg{width:20px;height:20px}
+
+  .closer{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:rgba(199,126,75,.12);border:1px solid rgba(199,126,75,.32);color:#8a5227;border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:600;margin-top:12px}
+  .closer svg{width:14px;height:14px;color:var(--copper)}
+  .export{align-self:flex-start;margin-top:11px;display:inline-flex;align-items:center;gap:9px;background:var(--navy2);color:#EAF1F6;border:none;border-radius:11px;padding:10px 15px;font-size:.84rem;font-weight:700;font-family:var(--f-b);cursor:pointer}
+  .export svg{width:15px;height:15px}
+
+  .composer{background:var(--card);border-top:1px solid var(--line);padding:11px 14px;display:flex;align-items:center;gap:10px}
+  .composer .fake{flex:1;background:var(--screen);border-radius:999px;padding:11px 16px;font-size:.9rem;color:var(--faint)}
+  .composer .mic-btn{width:44px;height:44px;border-radius:50%;background:linear-gradient(150deg,var(--copper2),var(--copper));display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 16px -8px rgba(199,126,75,.7)}
+  .composer .mic-btn svg{width:20px;height:20px;color:#fff}
+
+  /* chips */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;max-width:420px}
+  .chip{font-family:var(--f-b);font-weight:600;font-size:.9rem;color:#CFE0EC;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:11px 17px;cursor:pointer;transition:.15s}
+  .chip:hover{background:rgba(255,255,255,.12)}
+  .chip.active{background:var(--copper);border-color:var(--copper);color:#fff}
+  .built{margin-top:16px;font-family:var(--f-h);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem;color:#7f97a8}
+  .built b{color:var(--copper2)}
+</style>
+</head>
+<body>
+
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="app-top">
+        <div class="mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 5.5 5 9a5 5 0 01-10 0c0-3.5 5-9 5-9z"/></svg>
+        </div>
+        <div class="biz">
+          <div class="name">Ridgeline Plumbing</div>
+          <div class="loc">Franklin, TN &middot; Your Field Brain</div>
+        </div>
+        <div class="sync">
+          <div class="dots"><i style="background:var(--jobber)"></i><i style="background:var(--qb)"></i><i style="background:var(--cal)"></i></div>
+          <div class="lbl">All synced</div>
+        </div>
+      </div>
+
+      <div class="convo" id="convo"></div>
+
+      <div class="composer">
+        <div class="fake">Talk to your brain&hellip;</div>
+        <div class="mic-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip active" data-s="job">Log a finished job</button>
+    <button class="chip" data-s="quote">A new quote request</button>
+    <button class="chip" data-s="due">Who's due for service?</button>
+  </div>
+  <div class="built">Built by <b>Nexar</b></div>
+
+<script>
+  const IC = {
+    jobber:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+    qb:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M9.5 10.5a2.5 2.5 0 010 3H12"/>',
+    cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+    wrench:'<path d="M14 7a4 4 0 00-5.5 5.2L3 17.7 6.3 21l5.5-5.5A4 4 0 0017 10l-2.4 2.4-2-2z"/>'
+  };
+  const COL = {jobber:'var(--jobber)', qb:'var(--qb)', cal:'var(--cal)', wrench:'var(--amber)'};
+
+  const scenes = {
+    job:{
+      stamp:'On-site · Tuesday 3:42 PM',
+      said:'Just wrapped the water heater replacement over on Del Rio Pike. Invoice the Bennetts $1,850. Ran about four hours, and set a 6-month flush reminder.',
+      intro:'Got it. Logged <b>once</b>, synced everywhere:',
+      cards:[
+        {ic:'jobber',src:'Jobber',main:'Job marked complete',meta:'Water heater replacement · Del Rio Pike · 4.0 hrs logged'},
+        {ic:'qb',src:'QuickBooks',main:'Invoice #1042 created',meta:'The Bennetts · $1,850.00 · just now, live in QuickBooks'},
+        {ic:'cal',src:'Google Calendar',main:'Follow-up booked',meta:'6-month tank flush · reminder set for Apr 14'}
+      ],
+      closer:'One update, three systems, zero double-entry'
+    },
+    quote:{
+      stamp:'On-site · Tuesday 4:15 PM',
+      said:'New lead from the website. Wants a quote to replace the main shutoff valve and two outdoor hose bibs. Draft it.',
+      intro:'On it. Priced and ready:',
+      cards:[
+        {ic:'jobber',src:'Jobber',main:'Quote request logged',meta:'Main shutoff valve + 2 hose bibs · new lead'},
+        {ic:'qb',src:'QuickBooks',main:'Estimate #3007 drafted',meta:'$680.00 · ready to send'},
+        {ic:'cal',src:'Google Calendar',main:'Site visit suggested',meta:'Thu 9:00 AM · tap to confirm and hold it'}
+      ],
+      closer:'Lead captured before you\u2019re off the driveway'
+    },
+    due:{
+      stamp:'In the truck · Tuesday 8:10 AM',
+      said:'Who\u2019s due for service this month?',
+      intro:'Here\u2019s who to get back on the schedule:',
+      cards:[
+        {ic:'wrench',src:'Service log',main:'Water heater flush \u2014 R. Caldwell',meta:'Due this week · last done 6 months ago'},
+        {ic:'wrench',src:'Service log',main:'Backflow test \u2014 Harpeth Grill',meta:'Overdue by 8 days · annual'},
+        {ic:'wrench',src:'Service log',main:'Softener service \u2014 the Okafors',meta:'Due in 2 weeks'}
+      ],
+      closer:'Recurring revenue you\u2019d have forgotten',
+      exportBtn:true
+    }
+  };
+
+  const convo = document.getElementById('convo');
+  const chips = [...document.querySelectorAll('.chip')];
+
+  function card(c, i){
+    return `<div class="card" style="animation-delay:${i*0.14}s">
+      <div class="ic" style="background:${COL[c.ic]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[c.ic]}</svg></div>
+      <div class="body"><div class="src">${c.src}</div><div class="main">${c.main}</div><div class="meta">${c.meta}</div></div>
+      <div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    </div>`;
+  }
+
+  function render(key){
+    const s = scenes[key];
+    let html = `<div class="stamp">${s.stamp}</div>
+      <div class="bubble"><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0012 0" stroke-linecap="round"/></svg> Spoken from the truck</div><div class="txt">\u201C${s.said}\u201D</div></div>
+      <div class="intro">${s.intro}</div>`;
+    s.cards.forEach((c,i)=> html += card(c,i));
+    const delay = s.cards.length*0.14 + 0.15;
+    html += `<div class="closer" style="opacity:0;animation:pop .34s ease forwards;animation-delay:${delay}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> ${s.closer}</div>`;
+    if(s.exportBtn){
+      html += `<button class="export" style="opacity:0;animation:pop .34s ease forwards;animation-delay:${delay+0.12}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></svg> Text these customers</button>`;
+    }
+    convo.innerHTML = html;
+    convo.scrollTop = 0;
+  }
+
+  chips.forEach(ch => ch.addEventListener('click', ()=>{
+    chips.forEach(x=>x.classList.remove('active'));
+    ch.classList.add('active');
+    render(ch.dataset.s);
+  }));
+
+  render('job');
+</script>
+</body>
+</html>
