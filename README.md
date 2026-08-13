@@ -1,1 +1,19 @@
-# nexar-demos
+# Nexar Demos
+
+Interactive demos of the Nexar field brain — one spoken update that lands in every system at once.
+
+---
+
+### Ridgeline Plumbing (sample build)
+
+**[Chat interface →](https://nexardemos.github.io/nexar-demos/ridgeline_plumbing_chat.html)**
+Speak a job, watch it sync to Jobber, QuickBooks, and Google Calendar.
+
+**[Voice-first →](https://nexardemos.github.io/nexar-demos/ui1_voicefirst.html)**
+Minimal and hands-free. Tap the mic, say the job, done.
+
+**[Ops dashboard →](https://nexardemos.github.io/nexar-demos/ui2_dashboard.html)**
+A live console. Press run and watch each system update in real time.
+
+**[Flow view →](https://nexardemos.github.io/nexar-demos/ui3_flow.html)**
+The visual explainer. One update flows into every connected system at once.
