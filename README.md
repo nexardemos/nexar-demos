@@ -4,7 +4,14 @@ Interactive demos of the Nexar field brain — one spoken update that lands in e
 
 ---
 
-### Ridgeline Plumbing (sample build)
+### ⭐ Hudson Home Solutions — live build
+
+**[Open the live field brain →](https://nexar-field-brain.onrender.com)**
+Our flagship. A fully hosted, working build wired to real QuickBooks, Google Calendar, and an equipment log. Speak a finished job and watch real records get created. *(Password-protected.)*
+
+---
+
+### Ridgeline Plumbing — sample build
 
 **[Chat interface →](https://nexardemos.github.io/nexar-demos/ridgeline_plumbing_chat.html)**
 Speak a job, watch it sync to Jobber, QuickBooks, and Google Calendar.
