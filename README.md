@@ -18,6 +18,13 @@ Built for a builder juggling multiple jobs. Speak a change order, a sub schedule
 
 ---
 
+### Acme Electric — subcontractor trade
+
+**[Field brain →](https://nexardemos.github.io/nexar-demos/acme_electric_field_brain.html)**
+The same idea from the sub's side of the job. Close out a rough-in and bill the draw, write up added scope before drywall closes, or ask what you are waiting on and see every unbilled job at once. Jobber, QuickBooks, Google Calendar, and OpenPhone.
+
+---
+
 ### Ridgeline Plumbing — sample build
 
 **[Chat interface →](https://nexardemos.github.io/nexar-demos/ridgeline_plumbing_chat.html)**
