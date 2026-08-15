@@ -1,4 +1,4 @@
-# Nexar Demos
+# Nexar Demos 
 
 Interactive demos of the Nexar field brain, one spoken update that lands in every system at once.
 
