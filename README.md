@@ -1,6 +1,6 @@
 # Nexar Demos
 
-Interactive demos of the Nexar field brain — one spoken update that lands in every system at once.
+Interactive demos of the Nexar field brain, one spoken update that lands in every system at once.
 
 ---
 
@@ -8,6 +8,13 @@ Interactive demos of the Nexar field brain — one spoken update that lands in e
 
 **[Open the live field brain →](https://nexar-field-brain.onrender.com)**
 Our flagship. A fully hosted, working build wired to real QuickBooks, Google Calendar, and an equipment log. Speak a finished job and watch real records get created. *(Password-protected.)*
+
+---
+
+### Blair Construction — custom home builder
+
+**[Field brain →](https://nexardemos.github.io/nexar-demos/blair_field_brain.html)**
+Built for a builder juggling multiple jobs. Speak a change order, a sub schedule, or ask what is holding up a job, and watch it land across Smartsheet, QuickBooks, Google Calendar, and OpenPhone. Step through one system at a time.
 
 ---
 
