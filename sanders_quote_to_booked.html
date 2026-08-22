@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanders Pressure Washing — Field Brain</title><meta name="theme-color" content="#0A3D8F"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#0A3D8F;--blue:#1560D4;--cyan:#29ABE2;--sky:#7FD4F5;--lime:#7AC943;
+ --ink:#10233F;--muted:#5D6B80;--faint:#93A1B4;
+ --bg:#EDF4FA;--card:#fff;--line:#D6E3EE;
+ --crm:#1560D4;--qb:#2CA01C;--cal:#4285F4;--phone:#29ABE2;
+ --good:#3F9E42;--flag:#E0762B;
+ --fh:'Barlow Condensed',sans-serif;--fb:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+ font-family:var(--fb);color:#E8F1F9;
+ background:radial-gradient(900px 520px at 50% -8%,#1B5FB8,transparent 62%),linear-gradient(180deg,#0A3D8F,#05203F);
+ background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;
+ display:flex;align-items:center;justify-content:center;padding:34px 16px 46px;
+}
+.phone{
+ width:394px;max-width:100%;background:#05203F;border-radius:46px;padding:13px;position:relative;
+ box-shadow:0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(127,212,245,.18);
+}
+.screen{
+ background:var(--bg);border-radius:34px;overflow:hidden;height:734px;max-height:82vh;
+ display:flex;flex-direction:column;position:relative;color:var(--ink);
+}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:26px;background:#05203F;border-radius:0 0 16px 16px;z-index:20}
+@media (max-width:560px){
+ body{display:block;padding:0;background:var(--bg)}
+ .phone{width:100%;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+ .screen{border-radius:0;height:100vh;max-height:none}
+ .notch{display:none}
+}
+
+.app-top{background:var(--navy);padding:34px 16px 13px;flex:none;position:relative;overflow:hidden}
+@media (max-width:560px){.app-top{padding-top:calc(16px + env(safe-area-inset-top))}}
+/* water sweep, nod to the logo swoosh */
+.app-top::before{
+ content:"";position:absolute;left:-10%;right:-10%;bottom:-26px;height:60px;
+ background:radial-gradient(60% 100% at 50% 0,rgba(41,171,226,.55),transparent 70%);
+ pointer-events:none;
+}
+.app-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--sky) 55%,var(--lime))}
+.biz{display:flex;align-items:center;gap:11px;position:relative}
+.mark{width:40px;height:40px;border-radius:11px;flex:none;background:linear-gradient(150deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -6px rgba(41,171,226,.8)}
+.mark svg{width:22px;height:22px;color:#fff}
+.biz .n{font-family:var(--fh);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.5rem;line-height:.95;color:#fff}
+.biz .loc{font-size:.62rem;color:var(--sky);margin-top:2px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.live{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sky);border:1px solid rgba(127,212,245,.4);padding:5px 9px;border-radius:999px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px var(--lime)}
+
+.feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 18px}
+
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 4px;font-family:var(--fb);font-weight:600;font-size:.65rem;color:var(--muted);cursor:pointer;transition:.15s}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.jobline{font-size:.58rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 10px;min-width:0;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.stat .k{font-size:.53rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);line-height:1.25}
+.stat .v{font-family:var(--fh);font-style:italic;font-weight:800;font-size:1.55rem;margin-top:5px;line-height:1;color:var(--navy)}
+.stat .v small{font-size:.8rem;color:var(--muted);font-weight:700}
+
+/* trigger card, doubles as inbound lead or spoken update */
+.cmd{background:var(--navy);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 16px 30px -18px rgba(10,61,143,.7)}
+.cmd .lbl{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.cmd .mic{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(150deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center}
+.cmd .mic svg{width:17px;height:17px;color:#fff}
+.cmd .cap{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.cmd .said{color:#DCEAF6;font-size:.97rem;line-height:1.5;min-height:4.4em}
+.cmd .said .ph{color:#7089A6}
+.cmd .run{width:100%;margin-top:12px;background:var(--cyan);color:#06294F;border:none;border-radius:11px;padding:13px 14px;font-family:var(--fb);font-weight:700;font-size:.93rem;cursor:pointer;transition:.15s}
+.cmd .run:hover{background:var(--sky)}
+.cmd .run:disabled{opacity:.45;cursor:default}
+.cmd .run:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.steps{display:flex;gap:5px;margin-top:11px;justify-content:center}
+.steps i{height:3px;flex:1;max-width:46px;border-radius:2px;background:rgba(255,255,255,.16);transition:.3s}
+.steps i.on{background:var(--cyan)}
+
+/* inbound form card */
+.formcard{background:rgba(255,255,255,.07);border:1px solid rgba(127,212,245,.28);border-radius:11px;padding:11px 12px;margin-top:2px}
+.formcard .fh{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:7px}
+.formcard .row{display:flex;justify-content:space-between;gap:10px;font-size:.79rem;padding:3px 0;color:#CFE2F2}
+.formcard .row b{color:#fff;font-weight:600}
+.formcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.formcard .chips span{background:rgba(41,171,226,.22);border:1px solid rgba(127,212,245,.35);color:#DDEFFA;font-size:.66rem;font-weight:600;padding:3px 8px;border-radius:999px}
+
+.panels{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;opacity:.5;transition:opacity .35s ease,border-color .35s ease}
+.panel.lit{opacity:1;border-color:#B9CFE2}
+.panel .h{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.panel .h .ic{width:27px;height:27px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center}
+.panel .h .ic svg{width:15px;height:15px;color:#fff}
+.panel .h .nm{font-weight:700;font-size:.88rem}
+.panel .h .st{margin-left:auto;font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.panel .b{padding:13px;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+.idle{color:var(--faint);font-size:.8rem;text-align:center}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rec{opacity:0;animation:fin .4s ease forwards}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rec .main{font-weight:700;font-size:.9rem;display:flex;align-items:flex-start;gap:7px;line-height:1.3}
+.rec .main svg{width:16px;height:16px;color:var(--good);flex:none;margin-top:2px}
+.rec .meta{font-size:.79rem;color:var(--muted);margin-top:5px;line-height:1.45}
+.rec ul{list-style:none}
+.rec li{font-size:.81rem;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.rec li:last-child{border:none}
+.rec li b{font-weight:600;min-width:0}
+.rec li span{color:var(--muted);font-size:.73rem;white-space:nowrap;flex:none}
+.rec li span.od{color:var(--flag);font-weight:700}
+/* sms bubble */
+.sms{background:#EAF6FE;border:1px solid #C9E4F7;border-radius:12px;padding:9px 11px;font-size:.79rem;line-height:1.45;color:#123A63;margin-top:7px}
+.sms b{display:block;font-size:.57rem;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;font-weight:700}
+.tag{text-align:center;margin-top:16px;font-family:var(--fh);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7D8FA3;font-size:.8rem}
+.tag b{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<div class="phone">
+ <div class="screen">
+  <div class="notch"></div>
+
+  <div class="app-top">
+   <div class="biz">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/><path d="M2 6c1.2-.9 2.4-.9 3.6 0"/><path d="M2 3c1.2-.9 2.4-.9 3.6 0"/></svg></div>
+    <div><div class="n">Sanders</div><div class="loc">Pressure Washing</div></div>
+    <div class="live">Live</div>
+   </div>
+  </div>
+
+  <div class="feed">
+   <div class="tabs">
+    <button id="tab0" class="on">Lead lands</button>
+    <button id="tab1">Book it</button>
+    <button id="tab2">Job done</button>
+   </div>
+   <div class="jobline">Loading…</div>
+
+   <div class="stats">
+    <div class="stat"><div class="k" id="k0">New leads</div><div class="v" id="v0">0</div></div>
+    <div class="stat"><div class="k" id="k1">Quoted</div><div class="v" id="v1"><small>$</small>0</div></div>
+    <div class="stat"><div class="k" id="k2">Response</div><div class="v" id="v2">0</div></div>
+   </div>
+
+   <div class="cmd">
+    <div class="lbl">
+     <div class="mic" id="mic"></div>
+     <div class="cap" id="cap">Spoken from the truck</div>
+    </div>
+    <div class="said" id="said"><span class="ph">Press to run the scene…</span></div>
+    <button class="run" id="run">▶ Run</button>
+    <div class="steps"><i id="dot0"></i><i id="dot1"></i><i id="dot2"></i><i id="dot3"></i><i id="dot4"></i></div>
+   </div>
+
+   <div class="panels">
+    <div class="panel" id="pn0"><div class="h"><div class="ic" id="ic0"></div><div class="nm" id="nm0">Customer records</div><div class="st" id="st0">Idle</div></div><div class="b" id="p0"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn1"><div class="h"><div class="ic" id="ic1"></div><div class="nm" id="nm1">QuickBooks</div><div class="st" id="st1">Idle</div></div><div class="b" id="p1"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn2"><div class="h"><div class="ic" id="ic2"></div><div class="nm" id="nm2">Google Calendar</div><div class="st" id="st2">Idle</div></div><div class="b" id="p2"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn3"><div class="h"><div class="ic" id="ic3"></div><div class="nm" id="nm3">Text messaging</div><div class="st" id="st3">Idle</div></div><div class="b" id="p3"><div class="idle">Awaiting update</div></div></div>
+   </div>
+
+   <div class="tag">Built by <b>Nexar</b></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+ crm:'<path d="M16 20v-2a4 4 0 00-8 0v2"/><circle cx="12" cy="8" r="3.2"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+ qb:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/>',
+ cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+ sms:'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/>',
+ pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+ star:'<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ bell:'<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 003.4 0"/>'
+};
+const DEF={nm:['Customer records','QuickBooks','Google Calendar','Text messaging'],ic:[I.crm,I.qb,I.cal,I.sms],co:['var(--crm)','var(--qb)','var(--cal)','var(--phone)']};
+
+const scenes=[
+ {label:'Lead lands',
+  jobline:'Tuesday 2:14 PM · Kevin is on a roof in Smyrna',
+  cap:'Quote request came in',
+  micIcon:I.bell,
+  form:{title:'Website quote request',
+        rows:[['Name','Dana Whitfield'],['Address','412 Ashcroft Dr, Franklin'],['Phone','(615) 555-0148'],['Notes','Driveway is pretty stained']],
+        chips:['House wash','Concrete cleaning','Texting OK']},
+  stats:[['New leads','3'],['Quoted','<small>$</small>0'],['Response','52s']],
+  steps:['Create the customer','Draft the estimate','Find a nearby day','Reply to her'],
+  panels:[
+   {main:'Customer record created',meta:'Dana Whitfield · Franklin<br>House wash + concrete · source: website'},
+   {main:'Estimate #1180 drafted',meta:'$625.00 estimated<br>Held for Kevin to approve'},
+   {main:'2 nearby days found',meta:'Thu and Fri already have Franklin jobs<br>No extra windshield time'},
+   {sms:['Auto-reply sent · 52 seconds','Hi Dana, this is Sanders Pressure Washing. Got your request for the house wash and driveway on Ashcroft. Kevin is on a job right now and will confirm your quote this evening. We have Thursday and Friday open in Franklin.']}]},
+
+ {label:'Book it',
+  jobline:'Tuesday 6:40 PM · truck, end of day',
+  cap:'Spoken from the truck',
+  micIcon:I.mic,
+  said:'Send Dana the Ashcroft quote at six twenty five and put her down for Thursday morning.',
+  stats:[['Booked','6'],['Quoted','<small>$</small>625'],['Response','4h']],
+  steps:['Confirm the customer','Send the quote','Put it on the calendar','Tell her it is set'],
+  panels:[
+   {main:'Customer confirmed',meta:'Dana Whitfield · Ashcroft Dr<br>Moved from lead to booked'},
+   {main:'Estimate #1180 sent',meta:'$625.00 · house wash + concrete<br>Awaiting her approval'},
+   {main:'Thursday 8:00 AM booked',meta:'Grouped with 2 other Franklin jobs<br>Est. 3.5 hrs'},
+   {sms:['Sent to Dana','Quote is $625 for the house wash and driveway. I have you down for Thursday at 8. Reply YES and I will lock it in.']}]},
+
+ {label:'Job done',
+  jobline:'Thursday 11:30 AM · Ashcroft Dr, complete',
+  cap:'Spoken from the truck',
+  micIcon:I.mic,
+  said:'Finished the Whitfield house and driveway. Took three and a half hours. Photos are on my phone.',
+  stats:[['Done today','3'],['Invoiced','<small>$</small>1,940'],['Reviews asked','3']],
+  steps:['File the photos','Send the invoice','Set the next one','Ask for the review'],
+  nm:['Photos','QuickBooks','Next service due','Review request'],
+  ic:[I.pin,I.qb,I.cal,I.star],
+  co:['var(--cyan)','var(--qb)','var(--cal)','var(--lime)'],
+  panels:[
+   {main:'6 photos filed to the job',meta:'Before and after · house wash, concrete<br>Queued for Facebook and the gallery'},
+   {main:'Invoice #1180 sent',meta:'Dana Whitfield · $625.00<br>Pay link included'},
+   {main:'Next service scheduled',meta:'House wash due in 12 months<br>Concrete reseal due in 24'},
+   {sms:['Review request · sends in 2 hrs','Thanks Dana! Hope the driveway looks great. If you have a second, a quick Google review means the world to a small crew like ours.']}]}
+];
+
+const run=document.getElementById('run'),said=document.getElementById('said');
+const jobline=document.querySelector('.jobline'),cap=document.getElementById('cap'),mic=document.getElementById('mic');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let scene=0,step=0,busy=false,done=false;
+
+function formHTML(f){
+ return '<div class="formcard"><div class="fh">'+f.title+'</div>'+
+  f.rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')+
+  '<div class="chips">'+f.chips.map(c=>`<span>${c}</span>`).join('')+'</div></div>';
+}
+function resetScene(){
+ const sc=scenes[scene];
+ jobline.textContent=sc.jobline;
+ cap.textContent=sc.cap;
+ mic.innerHTML=SVG(sc.micIcon);
+ sc.stats.forEach((s,i)=>{document.getElementById('k'+i).textContent=s[0];document.getElementById('v'+i).innerHTML=s[1];});
+ for(let k=0;k<4;k++){
+  document.getElementById('st'+k).textContent='Idle';
+  document.getElementById('st'+k).style.color='';
+  document.getElementById('p'+k).innerHTML='<div class="idle">Awaiting update</div>';
+  document.getElementById('pn'+k).classList.remove('lit');
+  document.getElementById('nm'+k).textContent=(sc.nm||DEF.nm)[k];
+  document.getElementById('ic'+k).innerHTML=SVG((sc.ic||DEF.ic)[k]);
+  document.getElementById('ic'+k).style.background=(sc.co||DEF.co)[k];
+ }
+ said.innerHTML='<span class="ph">Press to run the scene…</span>';
+ marks(0);
+ run.textContent='▶ '+(sc.form?'Show the request':'Speak: '+sc.label);
+}
+function marks(n){for(let i=0;i<5;i++)document.getElementById('dot'+i).classList.toggle('on',i<n);}
+function type(t,cb){
+ if(reduce){said.textContent=t;cb&&cb();return}
+ let i=0;said.textContent='';
+ const iv=setInterval(()=>{said.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);cb&&cb()}},15);
+}
+function panelHTML(p){
+ if(p.sms)return `<div class="rec"><div class="sms"><b>${p.sms[0]}</b>${p.sms[1]}</div></div>`;
+ if(p.list)return '<div class="rec"><ul>'+p.list.map(r=>`<li><b>${r[0]}${r[1]?' · '+r[1]:''}</b><span class="${r[2].includes('od')?'od':''}">${r[2].replace(' od','')}</span></li>`).join('')+'</ul></div>';
+ return `<div class="rec"><div class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>${p.main}</div><div class="meta">${p.meta}</div></div>`;
+}
+function advance(){
+ const sc=scenes[scene];
+ busy=true;run.disabled=true;
+ if(step===0){
+  if(sc.form){
+   said.innerHTML=formHTML(sc.form);
+   marks(1);step=1;busy=false;run.disabled=false;run.textContent='▶ '+sc.steps[0];
+  }else{
+   type(sc.said,()=>{marks(1);step=1;busy=false;run.disabled=false;run.textContent='▶ '+sc.steps[0];});
+  }
+  return;
+ }
+ const k=step-1;
+ document.getElementById('pn'+k).classList.add('lit');
+ document.getElementById('st'+k).textContent='Writing…';
+ document.getElementById('p'+k).innerHTML='<div class="spin"></div>';
+ document.getElementById('pn'+k).scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ setTimeout(()=>{
+  document.getElementById('st'+k).textContent='Done';
+  document.getElementById('st'+k).style.color='var(--good)';
+  document.getElementById('p'+k).innerHTML=panelHTML(sc.panels[k]);
+  step++;marks(step);
+  if(step>4){done=true;run.textContent='▶ Next: '+scenes[(scene+1)%scenes.length].label;}
+  else{run.textContent='▶ '+sc.steps[step-1];}
+  run.disabled=false;busy=false;
+ },reduce?60:640);
+}
+function onRun(){if(busy)return;if(done){go((scene+1)%scenes.length);return;}advance();}
+function go(n){scene=n;step=0;done=false;resetScene();
+ for(let i=0;i<3;i++)document.getElementById('tab'+i).classList.toggle('on',i===n);}
+run.addEventListener('click',onRun);
+for(let i=0;i<3;i++)document.getElementById('tab'+i).addEventListener('click',()=>{if(!busy)go(i);});
+go(0);
+</script></body></html>

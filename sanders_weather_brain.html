@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanders Pressure Washing — Weather Brain</title><meta name="theme-color" content="#0A3D8F"><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy:#0A3D8F;--blue:#1560D4;--cyan:#29ABE2;--sky:#7FD4F5;--lime:#7AC943;
+ --ink:#10233F;--muted:#5D6B80;--faint:#93A1B4;
+ --bg:#EDF4FA;--card:#fff;--line:#D6E3EE;
+ --crm:#1560D4;--qb:#2CA01C;--cal:#4285F4;--phone:#29ABE2;
+ --good:#3F9E42;--flag:#E0762B;--risk:#D9453D;
+ --fh:'Barlow Condensed',sans-serif;--fb:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+ font-family:var(--fb);color:#E8F1F9;
+ background:radial-gradient(900px 520px at 50% -8%,#1B5FB8,transparent 62%),linear-gradient(180deg,#0A3D8F,#05203F);
+ background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;
+ display:flex;align-items:center;justify-content:center;padding:34px 16px 46px;
+}
+.phone{
+ width:394px;max-width:100%;background:#05203F;border-radius:46px;padding:13px;position:relative;
+ box-shadow:0 40px 80px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(127,212,245,.18);
+}
+.screen{
+ background:var(--bg);border-radius:34px;overflow:hidden;height:734px;max-height:82vh;
+ display:flex;flex-direction:column;position:relative;color:var(--ink);
+}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:26px;background:#05203F;border-radius:0 0 16px 16px;z-index:20}
+@media (max-width:560px){
+ body{display:block;padding:0;background:var(--bg)}
+ .phone{width:100%;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+ .screen{border-radius:0;height:100vh;max-height:none}
+ .notch{display:none}
+}
+
+.app-top{background:var(--navy);padding:34px 16px 13px;flex:none;position:relative;overflow:hidden}
+@media (max-width:560px){.app-top{padding-top:calc(16px + env(safe-area-inset-top))}}
+.app-top::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-26px;height:60px;background:radial-gradient(60% 100% at 50% 0,rgba(41,171,226,.55),transparent 70%);pointer-events:none}
+.app-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--sky) 55%,var(--lime))}
+.biz{display:flex;align-items:center;gap:11px;position:relative}
+.mark{width:40px;height:40px;border-radius:11px;flex:none;background:linear-gradient(150deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px -6px rgba(41,171,226,.8)}
+.mark svg{width:22px;height:22px;color:#fff}
+.biz .n{font-family:var(--fh);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:1.5rem;line-height:.95;color:#fff}
+.biz .loc{font-size:.62rem;color:var(--sky);margin-top:2px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.live{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sky);border:1px solid rgba(127,212,245,.4);padding:5px 9px;border-radius:999px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px var(--lime)}
+
+.feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 18px}
+
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 4px;font-family:var(--fb);font-weight:600;font-size:.65rem;color:var(--muted);cursor:pointer;transition:.15s}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+.jobline{font-size:.58rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+
+/* forecast strip */
+.fc{display:flex;gap:6px;margin-bottom:12px}
+.fc div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;min-width:0;transition:.3s}
+.fc div.bad{background:#FDECEA;border-color:#F3C4C0}
+.fc div.ok{background:#EFF9EC;border-color:#CFEAC5}
+.fc .d{font-size:.55rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
+.fc .i{font-size:1rem;line-height:1.5}
+.fc .t{font-size:.62rem;font-weight:700;color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 10px;min-width:0;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cyan)}
+.stat .k{font-size:.53rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);line-height:1.25}
+.stat .v{font-family:var(--fh);font-style:italic;font-weight:800;font-size:1.55rem;margin-top:5px;line-height:1;color:var(--navy)}
+.stat .v small{font-size:.8rem;color:var(--muted);font-weight:700}
+
+.cmd{background:var(--navy);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:0 16px 30px -18px rgba(10,61,143,.7)}
+.cmd .lbl{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.cmd .mic{width:34px;height:34px;border-radius:50%;flex:none;background:linear-gradient(150deg,var(--cyan),var(--blue));display:flex;align-items:center;justify-content:center}
+.cmd .mic svg{width:17px;height:17px;color:#fff}
+.cmd .cap{font-size:.56rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.cmd .said{color:#DCEAF6;font-size:.97rem;line-height:1.5;min-height:4.4em}
+.cmd .said .ph{color:#7089A6}
+.cmd .run{width:100%;margin-top:12px;background:var(--cyan);color:#06294F;border:none;border-radius:11px;padding:13px 14px;font-family:var(--fb);font-weight:700;font-size:.93rem;cursor:pointer;transition:.15s}
+.cmd .run:hover{background:var(--sky)}
+.cmd .run:disabled{opacity:.45;cursor:default}
+.cmd .run:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.steps{display:flex;gap:5px;margin-top:11px;justify-content:center}
+.steps i{height:3px;flex:1;max-width:46px;border-radius:2px;background:rgba(255,255,255,.16);transition:.3s}
+.steps i.on{background:var(--cyan)}
+
+/* alert card inside the trigger area */
+.alert{background:rgba(217,69,61,.16);border:1px solid rgba(255,150,145,.4);border-radius:11px;padding:11px 12px}
+.alert.good{background:rgba(122,201,67,.16);border-color:rgba(160,225,110,.45)}
+.alert .ah{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FFB3AE;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.alert.good .ah{color:#C6F0A2}
+.alert .big{font-size:1.02rem;font-weight:700;color:#fff;line-height:1.35;margin-bottom:6px}
+.alert .row{display:flex;justify-content:space-between;gap:10px;font-size:.79rem;padding:3px 0;color:#CFE2F2}
+.alert .row b{color:#fff;font-weight:600}
+
+.panels{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;opacity:.5;transition:opacity .35s ease,border-color .35s ease}
+.panel.lit{opacity:1;border-color:#B9CFE2}
+.panel .h{display:flex;align-items:center;gap:9px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.panel .h .ic{width:27px;height:27px;border-radius:7px;flex:none;display:flex;align-items:center;justify-content:center}
+.panel .h .ic svg{width:15px;height:15px;color:#fff}
+.panel .h .nm{font-weight:700;font-size:.88rem}
+.panel .h .st{margin-left:auto;font-size:.56rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.panel .b{padding:13px;min-height:72px;display:flex;flex-direction:column;justify-content:center}
+.idle{color:var(--faint);font-size:.8rem;text-align:center}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rec{opacity:0;animation:fin .4s ease forwards}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rec .main{font-weight:700;font-size:.9rem;display:flex;align-items:flex-start;gap:7px;line-height:1.3}
+.rec .main svg{width:16px;height:16px;color:var(--good);flex:none;margin-top:2px}
+.rec .meta{font-size:.79rem;color:var(--muted);margin-top:5px;line-height:1.45}
+.rec ul{list-style:none}
+.rec li{font-size:.81rem;padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.rec li:last-child{border:none}
+.rec li b{font-weight:600;min-width:0}
+.rec li span{color:var(--muted);font-size:.73rem;white-space:nowrap;flex:none}
+.rec li span.od{color:var(--risk);font-weight:700}
+.rec li span.up{color:var(--good);font-weight:700}
+.sms{background:#EAF6FE;border:1px solid #C9E4F7;border-radius:12px;padding:9px 11px;font-size:.79rem;line-height:1.45;color:#123A63;margin-top:7px}
+.sms b{display:block;font-size:.57rem;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;font-weight:700}
+.sms.reply{background:#F1F5F9;border-color:#DDE5EC}
+.sms.reply b{color:var(--muted)}
+.tag{text-align:center;margin-top:16px;font-family:var(--fh);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7D8FA3;font-size:.8rem}
+.tag b{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body>
+
+<div class="phone">
+ <div class="screen">
+  <div class="notch"></div>
+
+  <div class="app-top">
+   <div class="biz">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 17a4 4 0 00-.9-7.9 6 6 0 00-11.4 1.8A3.6 3.6 0 006 17"/><path d="M8 20l-1 2M12 20l-1 2M16 20l-1 2"/></svg></div>
+    <div><div class="n">Sanders</div><div class="loc">Weather Brain</div></div>
+    <div class="live">Live</div>
+   </div>
+  </div>
+
+  <div class="feed">
+   <div class="tabs">
+    <button id="tab0" class="on">Rain moves in</button>
+    <button id="tab1">Rebook them</button>
+    <button id="tab2">Window opens</button>
+   </div>
+   <div class="jobline">Loading…</div>
+
+   <div class="fc" id="fc"></div>
+
+   <div class="stats">
+    <div class="stat"><div class="k" id="k0">Jobs at risk</div><div class="v" id="v0">0</div></div>
+    <div class="stat"><div class="k" id="k1">Revenue</div><div class="v" id="v1"><small>$</small>0</div></div>
+    <div class="stat"><div class="k" id="k2">Calls saved</div><div class="v" id="v2">0</div></div>
+   </div>
+
+   <div class="cmd">
+    <div class="lbl">
+     <div class="mic" id="mic"></div>
+     <div class="cap" id="cap">Spoken from the truck</div>
+    </div>
+    <div class="said" id="said"><span class="ph">Press to run the scene…</span></div>
+    <button class="run" id="run">▶ Run</button>
+    <div class="steps"><i id="dot0"></i><i id="dot1"></i><i id="dot2"></i><i id="dot3"></i><i id="dot4"></i></div>
+   </div>
+
+   <div class="panels">
+    <div class="panel" id="pn0"><div class="h"><div class="ic" id="ic0"></div><div class="nm" id="nm0">Job board</div><div class="st" id="st0">Idle</div></div><div class="b" id="p0"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn1"><div class="h"><div class="ic" id="ic1"></div><div class="nm" id="nm1">Google Calendar</div><div class="st" id="st1">Idle</div></div><div class="b" id="p1"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn2"><div class="h"><div class="ic" id="ic2"></div><div class="nm" id="nm2">Text messaging</div><div class="st" id="st2">Idle</div></div><div class="b" id="p2"><div class="idle">Awaiting update</div></div></div>
+    <div class="panel" id="pn3"><div class="h"><div class="ic" id="ic3"></div><div class="nm" id="nm3">QuickBooks</div><div class="st" id="st3">Idle</div></div><div class="b" id="p3"><div class="idle">Awaiting update</div></div></div>
+   </div>
+
+   <div class="tag">Built by <b>Nexar</b></div>
+  </div>
+ </div>
+</div>
+
+<script>
+const SVG=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={
+ board:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 10v11"/>',
+ cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+ sms:'<path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/>',
+ qb:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ rain:'<path d="M17.5 15a4 4 0 00-.9-7.9 6 6 0 00-11.4 1.8A3.6 3.6 0 006 15"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+ sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>'
+};
+const DEF={nm:['Job board','Google Calendar','Text messaging','QuickBooks'],ic:[I.board,I.cal,I.sms,I.qb],co:['var(--crm)','var(--cal)','var(--phone)','var(--qb)']};
+
+const scenes=[
+ {label:'Rain moves in',
+  jobline:'Wednesday 5:10 PM · forecast just changed',
+  cap:'Forecast alert',
+  micIcon:I.rain,
+  forecast:[['Wed','☀️','88°','ok'],['Thu','🌧️','71°','bad'],['Fri','🌧️','69°','bad'],['Sat','⛅','82°',''],['Sun','☀️','86°','ok']],
+  alert:{bad:true,head:'Rain moved into the forecast',
+    big:'Thursday and Friday are now 80% rain',
+    rows:[['Jobs scheduled','5'],['Revenue on those days','$2,340'],['Customers to notify','5']]},
+  stats:[['Jobs at risk','5'],['Revenue','<small>$</small>2,340'],['Calls saved','5']],
+  steps:['Flag the jobs','Find dry days','Draft the texts','Hold the invoices'],
+  panels:[
+   {list:[['Whitfield · house wash','Thu 8:00','at risk'],['Bramlett · concrete','Thu 1:00','at risk'],['Oak Grove HOA · roof','Fri 8:00','at risk']]},
+   {main:'Saturday and Monday are clear',keep:1,meta:'Both days have room for all 5<br>Saturday keeps the Franklin cluster together'},
+   {sms:['Drafted for all 5 · awaiting your OK','Hi Dana, Kevin with Sanders. Rain moved into Thursday so we cannot wash safely. I can move you to Saturday at 8 or Monday at 8. Which works better?']},
+   {main:'Invoices held, not cancelled',keep:1,meta:'$2,340 stays on the books<br>Nothing gets lost in the shuffle'}]},
+
+ {label:'Rebook them',
+  jobline:'Wednesday 5:40 PM · replies coming in',
+  cap:'Spoken from the truck',
+  micIcon:I.mic,
+  said:'Send them all. Dana and Bramlett take Saturday, put the HOA on Monday since it is a bigger job.',
+  forecast:[['Wed','☀️','88°','ok'],['Thu','🌧️','71°','bad'],['Fri','🌧️','69°','bad'],['Sat','⛅','82°','ok'],['Sun','☀️','86°','ok']],
+  stats:[['Rebooked','5'],['Revenue','<small>$</small>2,340'],['Time spent','90s']],
+  steps:['Move the jobs','Rebuild the days','Send the texts','Keep the money'],
+  panels:[
+   {list:[['Whitfield · house wash','Sat 8:00','moved'],['Bramlett · concrete','Sat 11:00','moved'],['Oak Grove HOA · roof','Mon 8:00','moved']]},
+   {main:'Saturday and Monday rebuilt',keep:1,meta:'Saturday routed Franklin to Brentwood<br>Monday held open for the HOA'},
+   {sms:['Sent · 5 customers','You are all set for Saturday at 8. Sorry for the shuffle, we do not wash in the rain because it does not come out right. See you then.']},
+   {main:'Nothing written off',keep:1,meta:'$2,340 moved, not lost<br>Deposits stay applied'}]},
+
+ {label:'Window opens',
+  jobline:'Friday 6:20 AM · forecast improved overnight',
+  cap:'Forecast alert',
+  micIcon:I.sun,
+  forecast:[['Fri','☀️','78°','ok'],['Sat','⛅','82°','ok'],['Sun','☀️','86°','ok'],['Mon','☀️','84°','ok'],['Tue','🌧️','72°','bad']],
+  alert:{good:true,head:'Friday cleared up',
+    big:'The rain missed us. Today is open.',
+    rows:[['Empty hours','7'],['Jobs waiting on a date','4'],['Closest to you','Smyrna, 9 min']]},
+  stats:[['Open hours','7'],['Could fill','<small>$</small>1,180'],['Waiting list','4']],
+  steps:['Pull the waiting list','Offer the slots','Text the closest three','Line up the invoices'],
+  nm:['Waiting list','Google Calendar','Text messaging','QuickBooks'],
+  panels:[
+   {list:[['Keller · driveway','Smyrna','9 min'],['Ridgefield Apts · walkways','Smyrna','12 min'],['Nunez · gutters','La Vergne','18 min']]},
+   {main:'3 slots offered today',keep:1,meta:'9:00, 11:30, and 2:00<br>All within 20 minutes of each other'},
+   {sms:['Sent · first come first served','Good news, the rain missed us and I have today open. I could get your driveway done this morning if you are around. First to reply gets the slot.']},
+   {main:'Estimates ready to convert',keep:1,meta:'$1,180 sitting in drafts<br>Becomes invoices the second they say yes'}]}
+];
+
+const run=document.getElementById('run'),said=document.getElementById('said');
+const jobline=document.querySelector('.jobline'),cap=document.getElementById('cap'),mic=document.getElementById('mic'),fc=document.getElementById('fc');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let scene=0,step=0,busy=false,done=false;
+
+function forecastHTML(f){
+ return f.map(d=>`<div class="${d[3]}"><div class="d">${d[0]}</div><div class="i">${d[1]}</div><div class="t">${d[2]}</div></div>`).join('');
+}
+function alertHTML(a){
+ return `<div class="alert ${a.good?'good':''}"><div class="ah">${a.head}</div><div class="big">${a.big}</div>`+
+  a.rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')+'</div>';
+}
+function resetScene(){
+ const sc=scenes[scene];
+ jobline.textContent=sc.jobline;
+ cap.textContent=sc.cap;
+ mic.innerHTML=SVG(sc.micIcon);
+ fc.innerHTML=forecastHTML(sc.forecast);
+ sc.stats.forEach((s,i)=>{document.getElementById('k'+i).textContent=s[0];document.getElementById('v'+i).innerHTML=s[1];});
+ for(let k=0;k<4;k++){
+  document.getElementById('st'+k).textContent='Idle';
+  document.getElementById('st'+k).style.color='';
+  document.getElementById('p'+k).innerHTML='<div class="idle">Awaiting update</div>';
+  document.getElementById('pn'+k).classList.remove('lit');
+  document.getElementById('nm'+k).textContent=(sc.nm||DEF.nm)[k];
+  document.getElementById('ic'+k).innerHTML=SVG((sc.ic||DEF.ic)[k]);
+  document.getElementById('ic'+k).style.background=(sc.co||DEF.co)[k];
+ }
+ said.innerHTML='<span class="ph">Press to run the scene…</span>';
+ marks(0);
+ run.textContent='▶ '+(sc.alert?'Show the alert':'Speak: '+sc.label);
+}
+function marks(n){for(let i=0;i<5;i++)document.getElementById('dot'+i).classList.toggle('on',i<n);}
+function type(t,cb){
+ if(reduce){said.textContent=t;cb&&cb();return}
+ let i=0;said.textContent='';
+ const iv=setInterval(()=>{said.textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);cb&&cb()}},15);
+}
+function panelHTML(p){
+ if(p.sms)return `<div class="rec"><div class="sms"><b>${p.sms[0]}</b>${p.sms[1]}</div></div>`;
+ if(p.list)return '<div class="rec"><ul>'+p.list.map(r=>{
+   const cls=r[2]==='at risk'?'od':(r[2]==='moved'?'up':'');
+   return `<li><b>${r[0]}</b><span class="${cls}">${r[1]} · ${r[2]}</span></li>`;
+ }).join('')+'</ul></div>';
+ return `<div class="rec"><div class="main"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>${p.main}</div><div class="meta">${p.meta}</div></div>`;
+}
+function advance(){
+ const sc=scenes[scene];
+ busy=true;run.disabled=true;
+ if(step===0){
+  if(sc.alert){
+   said.innerHTML=alertHTML(sc.alert);
+   marks(1);step=1;busy=false;run.disabled=false;run.textContent='▶ '+sc.steps[0];
+  }else{
+   type(sc.said,()=>{marks(1);step=1;busy=false;run.disabled=false;run.textContent='▶ '+sc.steps[0];});
+  }
+  return;
+ }
+ const k=step-1;
+ document.getElementById('pn'+k).classList.add('lit');
+ document.getElementById('st'+k).textContent='Working…';
+ document.getElementById('p'+k).innerHTML='<div class="spin"></div>';
+ document.getElementById('pn'+k).scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});
+ setTimeout(()=>{
+  document.getElementById('st'+k).textContent='Done';
+  document.getElementById('st'+k).style.color='var(--good)';
+  document.getElementById('p'+k).innerHTML=panelHTML(sc.panels[k]);
+  step++;marks(step);
+  if(step>4){done=true;run.textContent='▶ Next: '+scenes[(scene+1)%scenes.length].label;}
+  else{run.textContent='▶ '+sc.steps[step-1];}
+  run.disabled=false;busy=false;
+ },reduce?60:640);
+}
+function onRun(){if(busy)return;if(done){go((scene+1)%scenes.length);return;}advance();}
+function go(n){scene=n;step=0;done=false;resetScene();
+ for(let i=0;i<3;i++)document.getElementById('tab'+i).classList.toggle('on',i===n);}
+run.addEventListener('click',onRun);
+for(let i=0;i<3;i++)document.getElementById('tab'+i).addEventListener('click',()=>{if(!busy)go(i);});
+go(0);
+</script></body></html>
