@@ -1,4 +1,4 @@
-# Nexar Demos 
+# Nexar Demos
 
 Interactive demos of the Nexar field brain, one spoken update that lands in every system at once.
 
@@ -22,6 +22,16 @@ Built for a builder juggling multiple jobs. Speak a change order, a sub schedule
 
 **[Field brain →](https://nexardemos.github.io/nexar-demos/acme_electric_field_brain.html)**
 The same idea from the sub's side of the job. Close out a rough-in and bill the draw, write up added scope before drywall closes, or ask what you are waiting on and see every unbilled job at once. Jobber, QuickBooks, Google Calendar, and OpenPhone.
+
+---
+
+### Sanders Pressure Washing — exterior cleaning
+
+**[Quote to booked →](https://nexardemos.github.io/nexar-demos/sanders_quote_to_booked.html)**
+Starts at the front door instead of the back office. A website quote request lands while he is on a roof, and inside a minute the customer record is created, the estimate is drafted, nearby days are found, and the customer already has a reply. Then he books it from the truck and closes it out the next day.
+
+**[Weather brain →](https://nexardemos.github.io/nexar-demos/sanders_weather_brain.html)**
+Rain moves into the forecast and five jobs are suddenly at risk. It flags them, finds the clear days, drafts the texts, and holds the invoices. Then when the rain misses, it fills the empty day off the waiting list.
 
 ---
 
