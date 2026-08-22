@@ -33,6 +33,9 @@ Starts at the front door instead of the back office. A website quote request lan
 **[Weather brain →](https://nexardemos.github.io/nexar-demos/sanders_weather_brain.html)**
 Rain moves into the forecast and five jobs are suddenly at risk. It flags them, finds the clear days, drafts the texts, and holds the invoices. Then when the rain misses, it fills the empty day off the waiting list.
 
+**[Route brain →](https://nexardemos.github.io/nexar-demos/sanders_route_brain.html)**
+Ten service areas, one truck. A customer asks for a day that would cost 96 minutes of driving, and it shows the cost before he says yes. Builds a whole week into three days instead of five, and fills an early finish with whoever is closest.
+
 ---
 
 ### Ridgeline Plumbing — sample build
